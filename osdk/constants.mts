@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-hti" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.htimarketentrycompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166hti" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166Hti" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Haiti Market-Entry & Procurement Compliance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for Haiti's public-sector market-entry compliance and CNMP procurement threshold regime under Loi CL 06 2009-009 and the Arrêté du 23 février 2026." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/hti-market-entry-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-HTI Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-HTI: cloud-itonami-iso3166-hti" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166HtiToRepositoryAnchor",
+    "fromObject": "Iso3166HtiSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166HtiToCanonicalParent",
+    "fromObject": "Iso3166HtiSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-hti-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "HaitiMarketEntryActor": "entityId",
-  "ProcurementThresholdRegime": "regimeId",
-  "StatuteProvision": "provisionId",
-  "CompliancePhase": "phaseId",
-  "GovernanceRule": "ruleId",
-  "AuditLedgerEntry": "entryId"
+  "Iso3166HtiSchemeEntry": "schemeEntryId",
+  "Iso3166HtiConceptNode": "conceptNodeId",
+  "Iso3166HtiCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166HtiReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-market-entry-actor": {
-    "objectType": "HaitiMarketEntryActor",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166HtiSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "advance-compliance-phase": {
-    "objectType": "CompliancePhase",
-    "primaryKey": "phaseId"
+  "register-concept-node": {
+    "objectType": "Iso3166HtiConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "evaluate-procurement-threshold": {
-    "objectType": "ProcurementThresholdRegime",
-    "primaryKey": "regimeId"
-  },
-  "seal-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
-  },
-  "activate-governance-rule": {
-    "objectType": "GovernanceRule",
-    "primaryKey": "ruleId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166HtiCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
